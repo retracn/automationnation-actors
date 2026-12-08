@@ -31,6 +31,9 @@ https://retracn.github.io/automationnation-actors/compare/google-hotels-scrapers
 https://retracn.github.io/automationnation-actors/compare/google-ads-transparency-scrapers/
 https://retracn.github.io/automationnation-actors/compare/google-shopping-scrapers/
 https://retracn.github.io/automationnation-actors/compare/google-news-scrapers/
+https://retracn.github.io/automationnation-actors/compare/google-search-apis/
+https://retracn.github.io/automationnation-actors/compare/website-to-markdown-scrapers/
+https://retracn.github.io/automationnation-actors/compare/ai-overview-trackers/
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-jobs/
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-trends/
 https://retracn.github.io/automationnation-actors/guides/check-google-ai-overview-citations/
