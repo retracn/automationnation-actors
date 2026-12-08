@@ -85,5 +85,9 @@ https://retracn.github.io/automationnation-actors/guides/firecrawl-v1-api-deprec
 https://retracn.github.io/automationnation-actors/guides/bing-search-api-retired-alternative/
 https://retracn.github.io/automationnation-actors/guides/drop-in-api-replacements/
 https://retracn.github.io/automationnation-actors/guides/ai-overview-citations-google-sheets-looker-studio/
+https://retracn.github.io/automationnation-actors/guides/google-trends-mcp-server/
+https://retracn.github.io/automationnation-actors/guides/hotel-flight-prices-mcp-ai-travel-agent/
+https://retracn.github.io/automationnation-actors/guides/youtube-transcript-mcp-server/
+https://retracn.github.io/automationnation-actors/guides/google-jobs-mcp-ai-job-search-agent/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/llms.txt
