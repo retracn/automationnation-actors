@@ -19,6 +19,7 @@ https://retracn.github.io/automationnation-actors/uk-business-leads/
 https://retracn.github.io/automationnation-actors/app-store-review-miner/
 https://retracn.github.io/automationnation-actors/companies-house-leads/
 https://retracn.github.io/automationnation-actors/contact-waterfall-enrichment/
+https://retracn.github.io/automationnation-actors/firecrawl-compatible-api/
 https://retracn.github.io/automationnation-actors/compare/ai-visibility-trackers/
 https://retracn.github.io/automationnation-actors/compare/google-jobs-scrapers/
 https://retracn.github.io/automationnation-actors/compare/google-trends-scrapers/
@@ -75,5 +76,6 @@ https://retracn.github.io/automationnation-actors/guides/auto-transcribe-youtube
 https://retracn.github.io/automationnation-actors/guides/flight-price-alerts-api/
 https://retracn.github.io/automationnation-actors/guides/hotel-price-tracker/
 https://retracn.github.io/automationnation-actors/guides/google-jobs-alerts/
+https://retracn.github.io/automationnation-actors/guides/firecrawl-v1-api-deprecated/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/llms.txt

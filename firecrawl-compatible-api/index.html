@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firecrawl v1 API alternative: same requests, same JSON, after the 10 December 2026 shutdown | AutomationNation</title><meta name="description" content="Firecrawl-Compatible API is an Apify Actor that answers Firecrawl&#x27;s v1 requests (/v1/scrape, /v1/batch/scrape, /v1/crawl, /v1/map and /v1/search) with the…"><link rel="canonical" href="https://retracn.github.io/automationnation-actors/firecrawl-compatible-api/">
+<meta property="og:title" content="Firecrawl v1 API alternative: same requests, same JSON, after the 10 December 2026 shutdown | AutomationNation"><meta property="og:description" content="Firecrawl-Compatible API is an Apify Actor that answers Firecrawl&#x27;s v1 requests (/v1/scrape, /v1/batch/scrape, /v1/crawl, /v1/map and /v1/search) with the…"><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/firecrawl-compatible-api/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Firecrawl-Compatible API", "description": "Firecrawl-Compatible API is an Apify Actor that answers Firecrawl's v1 requests (/v1/scrape, /v1/batch/scrape, /v1/crawl, /v1/map and /v1/search) with the same JSON, for code and SDKs left on v1 when Firecrawl retires it on 10 December 2026. It turns web pages into clean markdown for LLMs at $1 per 1,000 pages.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Apify platform)", "url": "https://apify.com/automationnation/firecrawl-compatible-api", "offers": {"@type": "Offer", "price": "0.001", "priceCurrency": "USD", "description": "$1 per 1,000 pages, $5 per 1,000 searches, $2 per 1,000 maps ($0.80 per 1,000 pages on Gold and above)"}, "publisher": {"@type": "Organization", "name": "AutomationNation", "url": "https://apify.com/automationnation"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does Firecrawl's v1 API stop working?", "acceptedAnswer": {"@type": "Answer", "text": "Firecrawl's v1 routes and /extract answer HTTP 410 from 10 December 2026, 15:00 UTC; its v2 API continues."}}, {"@type": "Question", "name": "Do I have to rewrite my code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Set the SDK's API URL to https://automationnation--firecrawl-compatible-api.apify.actor and the API key to your Apify token; requests and responses keep Firecrawl v1's shapes."}}, {"@type": "Question", "name": "Does it render JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "No. It fetches pages over HTTP, which covers docs, blogs, news and most server-rendered sites; single-page apps that need a browser come back thin."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1 per 1,000 pages that load, $5 per 1,000 searches and $2 per 1,000 site maps, billed to your Apify account; a free account includes monthly credit."}}]}</script></head>
+<body><main><nav><a href="https://retracn.github.io/automationnation-actors/">AutomationNation Actors</a> › Firecrawl-Compatible API</nav>
+<h1>Firecrawl v1 API alternative: same requests, same JSON, after the 10 December 2026 shutdown</h1>
+<p class="lead">Firecrawl-Compatible API is an Apify Actor that answers Firecrawl&#x27;s v1 requests (/v1/scrape, /v1/batch/scrape, /v1/crawl, /v1/map and /v1/search) with the same JSON, for code and SDKs left on v1 when Firecrawl retires it on 10 December 2026. It turns web pages into clean markdown for LLMs at $1 per 1,000 pages.</p>
+<p><a class="btn" href="https://apify.com/automationnation/firecrawl-compatible-api">Run it on Apify</a> <span class="muted">$1 per 1,000 pages, $5 per 1,000 searches, $2 per 1,000 maps ($0.80 per 1,000 pages on Gold and above)</span></p>
+<h2>Quick facts</h2><ul><li>Drop-in base URL: point firecrawl-py (1.x/2.x), @mendable/firecrawl-js 1.x or LangChain&#x27;s FireCrawlLoader at https://automationnation--firecrawl-compatible-api.apify.actor (api_url / apiUrl) and use your Apify token as the API key.</li><li>Endpoints: POST /v1/scrape, POST /v1/batch/scrape + GET /v1/batch/scrape/{id}, POST /v1/crawl + GET/DELETE /v1/crawl/{id} + /errors, POST /v1/map, POST /v1/search; same request fields and response JSON as Firecrawl v1, including next paging and webhooks.</li><li>Formats: markdown, html (main content), rawHtml and links, with metadata (title, description, language, og tags, sourceURL, url, statusCode). onlyMainContent, includeTags, excludeTags, headers, waitFor, timeout and mobile work as in Firecrawl.</li><li>Tested on 8 Dec 2026 with firecrawl-py 2.16.5 (scrape, map, crawl, batch scrape) and firecrawl-js 1.29.3 (scrape, map, a 60-page crawl with paging).</li><li>Differences: plain HTTP fetching (no browser), so JavaScript-only pages come back thin; no screenshot, json/extract formats, actions, PDF parsing or /v1/extract.</li><li>Price: $1 per 1,000 pages that load (failed pages are free), $5 per 1,000 searches of up to 10 results, $2 per 1,000 maps; no subscription or credit packs.</li></ul>
+<h2>Example input</h2><pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://docs.apify.com/academy&quot;
+  ],
+  &quot;mode&quot;: &quot;scrape&quot;,
+  &quot;formats&quot;: [
+    &quot;markdown&quot;
+  ]
+}</code></pre>
+<h2>Run it from code</h2><h3>REST API (cURL)</h3><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/automationnation~firecrawl-compatible-api/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;urls&quot;: [&quot;https://docs.apify.com/academy&quot;], &quot;mode&quot;: &quot;scrape&quot;, &quot;formats&quot;: [&quot;markdown&quot;]}&#x27;</code></pre>
+<h3>Python</h3><pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+run = client.actor(&quot;automationnation/firecrawl-compatible-api&quot;).call(run_input={
+  &quot;urls&quot;: [
+    &quot;https://docs.apify.com/academy&quot;
+  ],
+  &quot;mode&quot;: &quot;scrape&quot;,
+  &quot;formats&quot;: [
+    &quot;markdown&quot;
+  ]
+})
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item.get(&quot;url&quot;), item.get(&quot;markdown&quot;))</code></pre><h3>JavaScript / Node.js</h3><pre><code>// npm install apify-client
+import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+const run = await client.actor(&#x27;automationnation/firecrawl-compatible-api&#x27;).call({
+  &quot;urls&quot;: [
+    &quot;https://docs.apify.com/academy&quot;
+  ],
+  &quot;mode&quot;: &quot;scrape&quot;,
+  &quot;formats&quot;: [
+    &quot;markdown&quot;
+  ]
+});
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+for (const item of items) console.log(item.url, item.markdown);</code></pre>
+<h2>Use it with AI agents (MCP)</h2>
+<p>Connect AI assistants such as Claude, ChatGPT or Cursor through Apify's MCP server. Hosted URL:</p><pre><code>https://mcp.apify.com?tools=automationnation/firecrawl-compatible-api</code></pre>
+<p>Or run it locally in Claude Desktop / Cursor:</p><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;firecrawl-compatible-api&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--tools&quot;,
+        &quot;automationnation/firecrawl-compatible-api&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+<h2>FAQ</h2><details open><summary>When does Firecrawl&#x27;s v1 API stop working?</summary><p>Firecrawl&#x27;s v1 routes and /extract answer HTTP 410 from 10 December 2026, 15:00 UTC; its v2 API continues.</p></details><details open><summary>Do I have to rewrite my code?</summary><p>No. Set the SDK&#x27;s API URL to https://automationnation--firecrawl-compatible-api.apify.actor and the API key to your Apify token; requests and responses keep Firecrawl v1&#x27;s shapes.</p></details><details open><summary>Does it render JavaScript?</summary><p>No. It fetches pages over HTTP, which covers docs, blogs, news and most server-rendered sites; single-page apps that need a browser come back thin.</p></details><details open><summary>What does it cost?</summary><p>$1 per 1,000 pages that load, $5 per 1,000 searches and $2 per 1,000 site maps, billed to your Apify account; a free account includes monthly credit.</p></details>
+<p>Step-by-step guide: <a href="https://retracn.github.io/automationnation-actors/guides/firecrawl-v1-api-deprecated/">Firecrawl v1 API returning 410 Gone? Keep your v1 code working (December 2026)</a></p>
+<p><a class="btn" href="https://apify.com/automationnation/firecrawl-compatible-api">Open Firecrawl-Compatible API on Apify Store</a></p><footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>
