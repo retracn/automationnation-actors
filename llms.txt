@@ -106,6 +106,7 @@
 - [Hotel price tracker: get alerts when Google Hotels prices drop for your dates](https://retracn.github.io/automationnation-actors/guides/hotel-price-tracker/): Track hotel prices for your dates on Google Hotels: a scheduled run saves a hotel only when its nightly price drops, with the previous price, as JSON, Slack or email.
 - [Google Jobs alerts: get new job postings daily in Slack, email or Sheets](https://retracn.github.io/automationnation-actors/guides/google-jobs-alerts/): Daily job alerts from Google Jobs for any search and location: a scheduled run returns only postings you haven't seen, with salaries and employer apply links, as JSON, Slack, email or Google Sheets.
 - [Firecrawl v1 API returning 410 Gone? Keep your v1 code working (December 2026)](https://retracn.github.io/automationnation-actors/guides/firecrawl-v1-api-deprecated/): Firecrawl retires its v1 API and /extract on 10 December 2026. Change one URL to keep firecrawl-py 1.x/2.x, firecrawl-js 1.x and LangChain FireCrawlLoader code working.
+- [Bing Search API retired? A v7-compatible web search endpoint (2026)](https://retracn.github.io/automationnation-actors/guides/bing-search-api-retired-alternative/): Microsoft retired the Bing Search APIs in August 2025. Keep code that calls /v7.0/search: same parameters and webPages JSON, with Google results.
 
 ## Studies
 
