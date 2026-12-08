@@ -80,5 +80,6 @@ https://retracn.github.io/automationnation-actors/guides/hotel-price-tracker/
 https://retracn.github.io/automationnation-actors/guides/google-jobs-alerts/
 https://retracn.github.io/automationnation-actors/guides/firecrawl-v1-api-deprecated/
 https://retracn.github.io/automationnation-actors/guides/bing-search-api-retired-alternative/
+https://retracn.github.io/automationnation-actors/guides/drop-in-api-replacements/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/llms.txt
