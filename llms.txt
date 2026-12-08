@@ -113,6 +113,7 @@
 - [Firecrawl v1 API returning 410 Gone? Keep your v1 code working (December 2026)](https://retracn.github.io/automationnation-actors/guides/firecrawl-v1-api-deprecated/): Firecrawl retires its v1 API and /extract on 10 December 2026. Change one URL to keep firecrawl-py 1.x/2.x, firecrawl-js 1.x and LangChain FireCrawlLoader code working.
 - [Bing Search API retired? A v7-compatible web search endpoint (2026)](https://retracn.github.io/automationnation-actors/guides/bing-search-api-retired-alternative/): Microsoft retired the Bing Search APIs in August 2025. Keep code that calls /v7.0/search: same parameters and webPages JSON, with Google results.
 - [Drop-in replacements for retired search and scraping APIs: Google Custom Search, Bing v7, Firecrawl v1](https://retracn.github.io/automationnation-actors/guides/drop-in-api-replacements/): One page for every AutomationNation drop-in API: the base URL to swap, what stays the same, the price, and copy-paste code. Google Custom Search JSON API, Bing Web Search v7 and Firecrawl v1.
+- [Track Google AI Overview citations in Google Sheets and Looker Studio (weekly, no subscription)](https://retracn.github.io/automationnation-actors/guides/ai-overview-citations-google-sheets-looker-studio/): Send AI Overview citation data for your keywords to Google Sheets every week and chart it in Looker Studio: which keywords show an AI Overview, whether you're cited, and who is cited instead.
 
 ## Studies
 
