@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyword ideas tool: Google, YouTube and Amazon autocomplete suggestions and questions</title><meta name="description" content="Get hundreds of real Google, YouTube and Amazon autocomplete searches and questions for a topic, download them as CSV, and compare the best on Google Trends."><link rel="canonical" href="https://retracn.github.io/automationnation-actors/tools/keyword-ideas/">
+<meta property="og:title" content="Keyword ideas tool: Google, YouTube and Amazon autocomplete suggestions and questions"><meta property="og:description" content="Get hundreds of real Google, YouTube and Amazon autocomplete searches and questions for a topic, download them as CSV, and compare the best on Google Trends."><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/tools/keyword-ideas/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keyword ideas tool", "url": "https://retracn.github.io/automationnation-actors/tools/keyword-ideas/", "description": "Get hundreds of real Google, YouTube and Amazon autocomplete searches and questions for a topic, download them as CSV, and compare the best on Google Trends.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><main><h1>Keyword ideas tool: Google, YouTube and Amazon autocomplete</h1>
+<p class="lead">Enter a topic and get hundreds of real searches people type into Google, YouTube and Amazon, including the questions they ask. Use them for SEO, YouTube titles or product listings, then check which are growing on Google Trends. Downloads as CSV.</p>
+<div class="an-token">
+<label for="an-token"><b>Your Apify API token</b>. <a href="https://console.apify.com/sign-up" rel="nofollow">Free account</a> (includes monthly credit) → <a href="https://console.apify.com/settings/integrations" rel="nofollow">copy token</a></label>
+<input id="an-token" type="password" autocomplete="off" spellcheck="false" placeholder="apify_api_...">
+<label class="an-rem"><input id="an-remember" type="checkbox"> Remember on this device (kept only in this browser)</label>
+<p class="an-note">Your browser sends requests straight to the API on Apify, billed to your own account at a fraction of a cent each. This site never sees or stores your token.</p>
+</div>
+<style>
+.an-token,.an-form{border:1px solid #d0d7de;border-radius:8px;padding:14px;margin:14px 0}
+.an-token input[type=password],.an-form input,.an-form select,.an-form textarea{width:100%;box-sizing:border-box;font:14px system-ui,sans-serif;padding:8px;border:1px solid #d0d7de;border-radius:6px;margin:4px 0 8px}
+.an-form input[type=checkbox],.an-token input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.an-rem{font-size:13px;color:#57606a}.an-note{font-size:13px;color:#57606a;margin:6px 0 0}
+.an-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.an-btn{padding:9px 18px;border:0;border-radius:6px;background:#1f6feb;color:#fff;font-weight:600;cursor:pointer}
+.an-btn[disabled]{opacity:.6;cursor:wait}
+.an-status{margin:10px 0;color:#57606a}.an-err{color:#b91c1c}
+.an-out table{border-collapse:collapse;width:100%;font-size:14px}.an-out td,.an-out th{border-bottom:1px solid #eaeef2;padding:6px;text-align:left}
+.an-out pre{white-space:pre-wrap;max-height:480px;overflow:auto}
+</style>
+<script>
+window.AN = (function () {
+  var KEY = 'an_apify_token', tok = document.getElementById('an-token'), rem = document.getElementById('an-remember');
+  try { var saved = localStorage.getItem(KEY); if (saved) { tok.value = saved; rem.checked = true; } } catch (e) {}
+  function sync() { try { if (rem.checked && tok.value.trim()) localStorage.setItem(KEY, tok.value.trim()); else localStorage.removeItem(KEY); } catch (e) {} }
+  rem.addEventListener('change', sync); tok.addEventListener('change', sync);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // GET https://automationnation--<slug>.apify.actor<path>?<params>&token=… (no custom headers, so no CORS preflight)
+  function call(slug, path, params, statusEl) {
+    var t = tok.value.trim();
+    if (!t) return Promise.reject(new Error('Paste your Apify API token first (free account link above).'));
+    sync();
+    var q = new URLSearchParams();
+    Object.keys(params).forEach(function (k) { if (params[k] !== '' && params[k] != null) q.set(k, params[k]); });
+    q.set('token', t);
+    var slow = setTimeout(function () { if (statusEl) statusEl.textContent = 'Still working: the first request after a quiet spell can take up to 30 seconds while the API wakes up…'; }, 6000);
+    return fetch('https://automationnation--' + slug + '.apify.actor' + path + '?' + q.toString())
+      .then(function (r) { return r.text().then(function (txt) { var j; try { j = JSON.parse(txt); } catch (e) { j = { error: txt.slice(0, 300) }; } if (!r.ok) { var msg = (j.error && (j.error.message || j.error)) || ''; throw new Error(r.status === 401 || r.status === 403 ? 'Apify rejected the token. Check it is copied in full. ' + msg : msg ? String(msg).replace(/^no_transcript\b/, 'This video has no captions') : 'Error ' + r.status + '.'); } return j; }); })
+      .finally(function () { clearTimeout(slow); });
+  }
+  function run(btn, statusEl, fn) {
+    btn.disabled = true; statusEl.className = 'an-status'; statusEl.textContent = 'Working…';
+    return fn().then(function (msg) { statusEl.textContent = msg || ''; }).catch(function (e) { statusEl.className = 'an-status an-err'; statusEl.textContent = e.message === 'Failed to fetch' ? 'The request was blocked or timed out. Try again; if it keeps failing, the API may be waking up.' : e.message; }).finally(function () { btn.disabled = false; });
+  }
+  function csv(rows, name) {
+    var keys = Object.keys(rows[0] || {});
+    var body = [keys.join(',')].concat(rows.map(function (r) { return keys.map(function (k) { return '"' + String(r[k] == null ? '' : r[k]).replace(/"/g, '""') + '"'; }).join(','); })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/csv' })); a.download = name; a.click();
+  }
+  return { call: call, run: run, esc: esc, csv: csv };
+})();
+</script>
+
+<div class="an-form">
+<label for="kw-q"><b>Seed keyword</b></label>
+<input id="kw-q" value="standing desk">
+<div class="an-row">
+<div><label><input type="checkbox" class="kw-src" value="google" checked> Google</label></div>
+<div><label><input type="checkbox" class="kw-src" value="youtube"> YouTube</label></div>
+<div><label><input type="checkbox" class="kw-src" value="amazon"> Amazon</label></div>
+<div><label><input type="checkbox" id="kw-qs" checked> Questions</label></div>
+<div><label for="kw-c">Country</label><select id="kw-c"><option>us</option><option>gb</option><option>ca</option><option>au</option><option>in</option><option>de</option><option>fr</option><option>es</option></select></div>
+</div>
+<button id="kw-go" class="an-btn" type="button">Get keyword ideas</button>
+<p id="kw-status" class="an-status"></p>
+</div>
+<div id="kw-out" class="an-out" hidden>
+<p><button id="kw-csv" class="an-btn" type="button">Download CSV</button> <a id="kw-trends" class="an-btn" style="text-decoration:none" href="#">Compare top 5 on Google Trends →</a></p>
+<table><thead><tr><th>Keyword</th><th>Source</th><th>From</th></tr></thead><tbody id="kw-rows"></tbody></table>
+</div>
+<h2>Questions</h2>
+<p><b>Where do the ideas come from?</b> Live autocomplete suggestions, the searches Google, YouTube and Amazon suggest as people type, expanded with a–z letters and question words.</p>
+<p><b>Search volumes?</b> Autocomplete shows what people search, not how often. For relative popularity over time, send the best ideas to the <a href="../google-trends-compare/">Google Trends comparison tool</a>.</p>
+<p><b>What does it cost?</b> $0.0005 per keyword ($0.50 per 1,000), billed to your Apify account. For hundreds of seeds, use the <a href="https://apify.com/automationnation/keyword-suggestions-scraper">Keyword Suggestions Actor</a>.</p>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, rows = [];
+  $('kw-go').onclick = function () {
+    $('kw-out').hidden = true;
+    var sources = Array.prototype.filter.call(document.querySelectorAll('.kw-src'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+    AN.run($('kw-go'), $('kw-status'), function () {
+      if (!sources.length) return Promise.reject(new Error('Pick at least one source.'));
+      return AN.call('keyword-suggestions-scraper', '/suggest', { q: $('kw-q').value.trim(), sources: sources.join(','), country: $('kw-c').value, questions: $('kw-qs').checked, alphabet: true, limit: 300 }, $('kw-status')).then(function (j) {
+        rows = (j.keywords || []).map(function (k) { return { keyword: k.keyword, source: k.source, expansion: k.expansion || k.query || '' }; });
+        if (!rows.length) throw new Error('No suggestions for that seed. Try a shorter or broader one.');
+        $('kw-rows').innerHTML = rows.map(function (r) { return '<tr><td>' + AN.esc(r.keyword) + '</td><td>' + AN.esc(r.source) + '</td><td><small>' + AN.esc(r.expansion) + '</small></td></tr>'; }).join('');
+        var top = []; rows.forEach(function (r) { if (top.length < 5 && top.indexOf(r.keyword) < 0) top.push(r.keyword); });
+        $('kw-trends').href = '../google-trends-compare/?q=' + encodeURIComponent(top.join(', '));
+        $('kw-out').hidden = false;
+        return rows.length + ' keyword ideas.';
+      });
+    });
+  };
+  $('kw-csv').onclick = function () { AN.csv(rows, 'keyword-ideas.csv'); };
+})();
+</script>
+<footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>

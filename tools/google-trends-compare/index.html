@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Trends comparison tool: compare up to 5 terms, with rising queries and CSV</title><meta name="description" content="Compare Google search interest for up to 5 keywords over time in any country, with a trend summary per term, rising related searches and a CSV download."><link rel="canonical" href="https://retracn.github.io/automationnation-actors/tools/google-trends-compare/">
+<meta property="og:title" content="Google Trends comparison tool: compare up to 5 terms, with rising queries and CSV"><meta property="og:description" content="Compare Google search interest for up to 5 keywords over time in any country, with a trend summary per term, rising related searches and a CSV download."><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/tools/google-trends-compare/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Google Trends comparison tool", "url": "https://retracn.github.io/automationnation-actors/tools/google-trends-compare/", "description": "Compare Google search interest for up to 5 keywords over time in any country, with a trend summary per term, rising related searches and a CSV download.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><main><h1>Google Trends comparison tool: up to 5 terms, with rising queries</h1>
+<p class="lead">Compare search interest for up to 5 keywords, brands or products over time and in any country. You get Google Trends' 0–100 interest line, a plain-English trend summary per term, and the fastest-rising related searches, ready to download as CSV.</p>
+<div class="an-token">
+<label for="an-token"><b>Your Apify API token</b>. <a href="https://console.apify.com/sign-up" rel="nofollow">Free account</a> (includes monthly credit) → <a href="https://console.apify.com/settings/integrations" rel="nofollow">copy token</a></label>
+<input id="an-token" type="password" autocomplete="off" spellcheck="false" placeholder="apify_api_...">
+<label class="an-rem"><input id="an-remember" type="checkbox"> Remember on this device (kept only in this browser)</label>
+<p class="an-note">Your browser sends requests straight to the API on Apify, billed to your own account at a fraction of a cent each. This site never sees or stores your token.</p>
+</div>
+<style>
+.an-token,.an-form{border:1px solid #d0d7de;border-radius:8px;padding:14px;margin:14px 0}
+.an-token input[type=password],.an-form input,.an-form select,.an-form textarea{width:100%;box-sizing:border-box;font:14px system-ui,sans-serif;padding:8px;border:1px solid #d0d7de;border-radius:6px;margin:4px 0 8px}
+.an-form input[type=checkbox],.an-token input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.an-rem{font-size:13px;color:#57606a}.an-note{font-size:13px;color:#57606a;margin:6px 0 0}
+.an-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.an-btn{padding:9px 18px;border:0;border-radius:6px;background:#1f6feb;color:#fff;font-weight:600;cursor:pointer}
+.an-btn[disabled]{opacity:.6;cursor:wait}
+.an-status{margin:10px 0;color:#57606a}.an-err{color:#b91c1c}
+.an-out table{border-collapse:collapse;width:100%;font-size:14px}.an-out td,.an-out th{border-bottom:1px solid #eaeef2;padding:6px;text-align:left}
+.an-out pre{white-space:pre-wrap;max-height:480px;overflow:auto}
+</style>
+<script>
+window.AN = (function () {
+  var KEY = 'an_apify_token', tok = document.getElementById('an-token'), rem = document.getElementById('an-remember');
+  try { var saved = localStorage.getItem(KEY); if (saved) { tok.value = saved; rem.checked = true; } } catch (e) {}
+  function sync() { try { if (rem.checked && tok.value.trim()) localStorage.setItem(KEY, tok.value.trim()); else localStorage.removeItem(KEY); } catch (e) {} }
+  rem.addEventListener('change', sync); tok.addEventListener('change', sync);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // GET https://automationnation--<slug>.apify.actor<path>?<params>&token=… (no custom headers, so no CORS preflight)
+  function call(slug, path, params, statusEl) {
+    var t = tok.value.trim();
+    if (!t) return Promise.reject(new Error('Paste your Apify API token first (free account link above).'));
+    sync();
+    var q = new URLSearchParams();
+    Object.keys(params).forEach(function (k) { if (params[k] !== '' && params[k] != null) q.set(k, params[k]); });
+    q.set('token', t);
+    var slow = setTimeout(function () { if (statusEl) statusEl.textContent = 'Still working: the first request after a quiet spell can take up to 30 seconds while the API wakes up…'; }, 6000);
+    return fetch('https://automationnation--' + slug + '.apify.actor' + path + '?' + q.toString())
+      .then(function (r) { return r.text().then(function (txt) { var j; try { j = JSON.parse(txt); } catch (e) { j = { error: txt.slice(0, 300) }; } if (!r.ok) { var msg = (j.error && (j.error.message || j.error)) || ''; throw new Error(r.status === 401 || r.status === 403 ? 'Apify rejected the token. Check it is copied in full. ' + msg : msg ? String(msg).replace(/^no_transcript\b/, 'This video has no captions') : 'Error ' + r.status + '.'); } return j; }); })
+      .finally(function () { clearTimeout(slow); });
+  }
+  function run(btn, statusEl, fn) {
+    btn.disabled = true; statusEl.className = 'an-status'; statusEl.textContent = 'Working…';
+    return fn().then(function (msg) { statusEl.textContent = msg || ''; }).catch(function (e) { statusEl.className = 'an-status an-err'; statusEl.textContent = e.message === 'Failed to fetch' ? 'The request was blocked or timed out. Try again; if it keeps failing, the API may be waking up.' : e.message; }).finally(function () { btn.disabled = false; });
+  }
+  function csv(rows, name) {
+    var keys = Object.keys(rows[0] || {});
+    var body = [keys.join(',')].concat(rows.map(function (r) { return keys.map(function (k) { return '"' + String(r[k] == null ? '' : r[k]).replace(/"/g, '""') + '"'; }).join(','); })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/csv' })); a.download = name; a.click();
+  }
+  return { call: call, run: run, esc: esc, csv: csv };
+})();
+</script>
+
+<div class="an-form">
+<label for="gt-q"><b>Terms</b> (comma-separated, up to 5)</label>
+<input id="gt-q" value="chatgpt, claude, gemini">
+<div class="an-row">
+<div><label for="gt-geo">Country</label><select id="gt-geo"><option value="">Worldwide</option><option>US</option><option>GB</option><option>CA</option><option>AU</option><option>IN</option><option>DE</option><option>FR</option><option>ES</option><option>IT</option><option>BR</option><option>JP</option></select></div>
+<div><label for="gt-time">Period</label><select id="gt-time"><option>past 7 days</option><option>past 30 days</option><option>past 90 days</option><option selected>past 12 months</option><option>past 5 years</option></select></div>
+</div>
+<button id="gt-go" class="an-btn" type="button">Compare</button>
+<p id="gt-status" class="an-status"></p>
+</div>
+<div id="gt-out" class="an-out" hidden>
+<svg id="gt-chart" viewBox="0 0 720 260" width="100%" role="img" aria-label="Interest over time"></svg>
+<div id="gt-legend"></div>
+<div id="gt-summary"></div>
+<p><button id="gt-csv" class="an-btn" type="button">Download CSV</button></p>
+</div>
+<h2>Questions</h2>
+<p><b>What do the numbers mean?</b> Google Trends scores each point from 0 to 100 relative to the highest point across all compared terms. They show relative popularity, not search counts.</p>
+<p><b>What does it cost?</b> $0.001 per term per comparison ($1 per 1,000 keyword reports), billed to your Apify account; the free monthly credit covers hundreds of comparisons.</p>
+<p><b>Hundreds of keywords, or a weekly report?</b> Use the <a href="https://apify.com/automationnation/google-trends-scraper">Google Trends Scraper</a> on Apify: batches, schedules, trending searches, and exports to Sheets or Excel. Need ideas first? Try the <a href="../keyword-ideas/">keyword ideas tool</a>.</p>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, data = null, COLORS = ['#1f6feb', '#d1242f', '#1a7f37', '#9a6700', '#8250df'];
+  var p = new URLSearchParams(location.search); if (p.get('q')) $('gt-q').value = p.get('q'); if (p.get('geo')) $('gt-geo').value = p.get('geo');
+  function chart(reports) {
+    var W = 720, H = 260, L = 34, B = 24, n = Math.max.apply(null, reports.map(function (r) { return (r.timeline || []).length; }));
+    var svg = '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + W + '" y2="' + (H - B) + '" stroke="#d0d7de"/>';
+    [0, 50, 100].forEach(function (v) { var y = (H - B) - v / 100 * (H - B - 10); svg += '<text x="4" y="' + (y + 4) + '" font-size="11" fill="#57606a">' + v + '</text>'; });
+    reports.forEach(function (r, i) {
+      var pts = (r.timeline || []).map(function (pt, k) { return (L + k * (W - L) / Math.max(1, n - 1)).toFixed(1) + ',' + ((H - B) - pt.value / 100 * (H - B - 10)).toFixed(1); }).join(' ');
+      svg += '<polyline fill="none" stroke-width="2" stroke="' + COLORS[i % 5] + '" points="' + pts + '"/>';
+    });
+    var tl = reports[0].timeline || [];
+    if (tl.length) svg += '<text x="' + L + '" y="' + (H - 6) + '" font-size="11" fill="#57606a">' + AN.esc(tl[0].date) + '</text><text x="' + (W - 70) + '" y="' + (H - 6) + '" font-size="11" fill="#57606a">' + AN.esc(tl[tl.length - 1].date) + '</text>';
+    $('gt-chart').innerHTML = svg;
+    $('gt-legend').innerHTML = reports.map(function (r, i) { return '<span style="color:' + COLORS[i % 5] + ';font-weight:600;margin-right:14px">■ ' + AN.esc(r.searchTerm) + '</span>'; }).join('');
+  }
+  $('gt-go').onclick = function () {
+    $('gt-out').hidden = true;
+    var terms = $('gt-q').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 5);
+    AN.run($('gt-go'), $('gt-status'), function () {
+      return AN.call('google-trends-scraper', '/interest', { q: terms.join(','), geo: $('gt-geo').value, time: $('gt-time').value }, $('gt-status')).then(function (j) {
+        var reports = j.reports || [];
+        if (!reports.length) throw new Error('Google Trends returned no data for these terms. Try a longer period or broader terms.');
+        data = reports; chart(reports);
+        $('gt-summary').innerHTML = reports.map(function (r) {
+          var rising = (r.risingQueries || []).slice(0, 8).map(function (q) { return '<li>' + AN.esc(q.query) + ' <small>(' + AN.esc(q.growth || q.value || '') + ')</small></li>'; }).join('');
+          return '<h3>' + AN.esc(r.searchTerm) + '</h3><p>' + AN.esc(r.summary || '') + '</p>' + (rising ? '<p><b>Rising searches</b></p><ul>' + rising + '</ul>' : '');
+        }).join('');
+        $('gt-out').hidden = false;
+        return (j.warnings && j.warnings.length ? j.warnings.join(' ') : 'Done.');
+      });
+    });
+  };
+  $('gt-csv').onclick = function () {
+    var rows = (data[0].timeline || []).map(function (pt, k) { var o = { date: pt.date }; data.forEach(function (r) { o[r.searchTerm] = ((r.timeline || [])[k] || {}).value; }); return o; });
+    AN.csv(rows, 'google-trends.csv');
+  };
+})();
+</script>
+<footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>

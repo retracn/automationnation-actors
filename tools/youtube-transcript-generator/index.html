@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube transcript generator: full transcript as text or .srt (also TikTok)</title><meta name="description" content="Paste a YouTube or TikTok link and get the full transcript in seconds: plain text, timestamps or an .srt file, ready for ChatGPT or Claude. Works for auto-generated captions."><link rel="canonical" href="https://retracn.github.io/automationnation-actors/tools/youtube-transcript-generator/">
+<meta property="og:title" content="YouTube transcript generator: full transcript as text or .srt (also TikTok)"><meta property="og:description" content="Paste a YouTube or TikTok link and get the full transcript in seconds: plain text, timestamps or an .srt file, ready for ChatGPT or Claude. Works for auto-generated captions."><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/tools/youtube-transcript-generator/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube transcript generator", "url": "https://retracn.github.io/automationnation-actors/tools/youtube-transcript-generator/", "description": "Paste a YouTube or TikTok link and get the full transcript in seconds: plain text, timestamps or an .srt file, ready for ChatGPT or Claude. Works for auto-generated captions.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><main><h1>YouTube transcript generator (free tool, also TikTok)</h1>
+<p class="lead">Paste a YouTube or TikTok link and get the full transcript in seconds, as plain text, with timestamps, or as an .srt subtitle file. It works for any video with captions, including auto-generated ones, and is ready to paste into ChatGPT or Claude.</p>
+<div class="an-token">
+<label for="an-token"><b>Your Apify API token</b>. <a href="https://console.apify.com/sign-up" rel="nofollow">Free account</a> (includes monthly credit) → <a href="https://console.apify.com/settings/integrations" rel="nofollow">copy token</a></label>
+<input id="an-token" type="password" autocomplete="off" spellcheck="false" placeholder="apify_api_...">
+<label class="an-rem"><input id="an-remember" type="checkbox"> Remember on this device (kept only in this browser)</label>
+<p class="an-note">Your browser sends requests straight to the API on Apify, billed to your own account at a fraction of a cent each. This site never sees or stores your token.</p>
+</div>
+<style>
+.an-token,.an-form{border:1px solid #d0d7de;border-radius:8px;padding:14px;margin:14px 0}
+.an-token input[type=password],.an-form input,.an-form select,.an-form textarea{width:100%;box-sizing:border-box;font:14px system-ui,sans-serif;padding:8px;border:1px solid #d0d7de;border-radius:6px;margin:4px 0 8px}
+.an-form input[type=checkbox],.an-token input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.an-rem{font-size:13px;color:#57606a}.an-note{font-size:13px;color:#57606a;margin:6px 0 0}
+.an-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.an-btn{padding:9px 18px;border:0;border-radius:6px;background:#1f6feb;color:#fff;font-weight:600;cursor:pointer}
+.an-btn[disabled]{opacity:.6;cursor:wait}
+.an-status{margin:10px 0;color:#57606a}.an-err{color:#b91c1c}
+.an-out table{border-collapse:collapse;width:100%;font-size:14px}.an-out td,.an-out th{border-bottom:1px solid #eaeef2;padding:6px;text-align:left}
+.an-out pre{white-space:pre-wrap;max-height:480px;overflow:auto}
+</style>
+<script>
+window.AN = (function () {
+  var KEY = 'an_apify_token', tok = document.getElementById('an-token'), rem = document.getElementById('an-remember');
+  try { var saved = localStorage.getItem(KEY); if (saved) { tok.value = saved; rem.checked = true; } } catch (e) {}
+  function sync() { try { if (rem.checked && tok.value.trim()) localStorage.setItem(KEY, tok.value.trim()); else localStorage.removeItem(KEY); } catch (e) {} }
+  rem.addEventListener('change', sync); tok.addEventListener('change', sync);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // GET https://automationnation--<slug>.apify.actor<path>?<params>&token=… (no custom headers, so no CORS preflight)
+  function call(slug, path, params, statusEl) {
+    var t = tok.value.trim();
+    if (!t) return Promise.reject(new Error('Paste your Apify API token first (free account link above).'));
+    sync();
+    var q = new URLSearchParams();
+    Object.keys(params).forEach(function (k) { if (params[k] !== '' && params[k] != null) q.set(k, params[k]); });
+    q.set('token', t);
+    var slow = setTimeout(function () { if (statusEl) statusEl.textContent = 'Still working: the first request after a quiet spell can take up to 30 seconds while the API wakes up…'; }, 6000);
+    return fetch('https://automationnation--' + slug + '.apify.actor' + path + '?' + q.toString())
+      .then(function (r) { return r.text().then(function (txt) { var j; try { j = JSON.parse(txt); } catch (e) { j = { error: txt.slice(0, 300) }; } if (!r.ok) { var msg = (j.error && (j.error.message || j.error)) || ''; throw new Error(r.status === 401 || r.status === 403 ? 'Apify rejected the token. Check it is copied in full. ' + msg : msg ? String(msg).replace(/^no_transcript\b/, 'This video has no captions') : 'Error ' + r.status + '.'); } return j; }); })
+      .finally(function () { clearTimeout(slow); });
+  }
+  function run(btn, statusEl, fn) {
+    btn.disabled = true; statusEl.className = 'an-status'; statusEl.textContent = 'Working…';
+    return fn().then(function (msg) { statusEl.textContent = msg || ''; }).catch(function (e) { statusEl.className = 'an-status an-err'; statusEl.textContent = e.message === 'Failed to fetch' ? 'The request was blocked or timed out. Try again; if it keeps failing, the API may be waking up.' : e.message; }).finally(function () { btn.disabled = false; });
+  }
+  function csv(rows, name) {
+    var keys = Object.keys(rows[0] || {});
+    var body = [keys.join(',')].concat(rows.map(function (r) { return keys.map(function (k) { return '"' + String(r[k] == null ? '' : r[k]).replace(/"/g, '""') + '"'; }).join(','); })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/csv' })); a.download = name; a.click();
+  }
+  return { call: call, run: run, esc: esc, csv: csv };
+})();
+</script>
+
+<div class="an-form">
+<label for="yt-url"><b>Video URL</b></label>
+<input id="yt-url" placeholder="https://www.youtube.com/watch?v=… or https://youtu.be/… or a TikTok link">
+<button id="yt-go" class="an-btn" type="button">Get transcript</button>
+<p id="yt-status" class="an-status"></p>
+</div>
+<div id="yt-out" class="an-out" hidden>
+<h2 id="yt-title"></h2>
+<p id="yt-meta"></p>
+<p><button id="yt-copy" class="an-btn" type="button">Copy text</button> <button id="yt-txt" class="an-btn" type="button">Download .txt</button> <button id="yt-srt" class="an-btn" type="button">Download .srt</button></p>
+<pre id="yt-text"></pre>
+</div>
+<h2>Questions</h2>
+<p><b>What does it cost?</b> $0.001 per transcript ($1 per 1,000), billed to your Apify account; the free plan's monthly credit covers thousands. Videos without captions return nothing and aren't charged.</p>
+<p><b>Whole channels or playlists?</b> Use the <a href="https://apify.com/automationnation/youtube-transcript-scraper">YouTube Transcript Scraper</a> on Apify: paste a channel or playlist and get every transcript as JSON, CSV or Excel. It can also run on a schedule to transcribe new uploads.</p>
+<p><b>In code or an AI agent?</b> <code>GET https://automationnation--youtube-transcript-scraper.apify.actor/transcript?url=…</code> with <code>Authorization: Bearer &lt;token&gt;</code>, or <code>pip install youtube-transcript-apify</code>, the MCP server <code>npx -y automationnation-mcp</code>, or LangChain's <code>YouTubeTranscriptTool</code>.</p>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, row = null;
+  var p = new URLSearchParams(location.search); if (p.get('url')) $('yt-url').value = p.get('url');
+  function ts(s) { var d = new Date(s * 1000).toISOString(); return d.slice(11, 19) + ',' + d.slice(20, 23); }
+  function dl(name, text) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; a.click(); }
+  $('yt-go').onclick = function () {
+    $('yt-out').hidden = true;
+    AN.run($('yt-go'), $('yt-status'), function () {
+      return AN.call('youtube-transcript-scraper', '/transcript', { url: $('yt-url').value.trim() }, $('yt-status')).then(function (j) {
+        if (!j.transcript) throw new Error(j.error || (j.status === 'no_transcript' ? 'This video has no captions, so there is no transcript (not charged).' : 'No transcript returned (' + (j.status || 'unknown') + ').'));
+        row = j;
+        $('yt-title').textContent = j.title || 'Transcript';
+        $('yt-meta').textContent = [j.channel, (j.transcriptLanguageName || j.transcriptLanguage), (j.wordCount || 0) + ' words'].filter(Boolean).join(' · ');
+        $('yt-text').textContent = j.transcript;
+        $('yt-srt').hidden = !(j.segments && j.segments.length);
+        $('yt-out').hidden = false;
+        return 'Done.';
+      });
+    });
+  };
+  $('yt-copy').onclick = function () { navigator.clipboard.writeText(row.transcript); $('yt-status').textContent = 'Copied.'; };
+  $('yt-txt').onclick = function () { dl((row.videoId || 'transcript') + '.txt', row.transcript); };
+  $('yt-srt').onclick = function () { dl((row.videoId || 'transcript') + '.srt', row.segments.map(function (s, i) { return (i + 1) + '\n' + ts(s.start) + ' --> ' + ts(s.start + (s.duration || 2)) + '\n' + s.text + '\n'; }).join('\n')); };
+})();
+</script>
+<footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>

@@ -28,7 +28,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:8px;
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot;
 
 curl &quot;https://automationnation--google-trends-scraper.apify.actor/trending?geo=GB&amp;hours=24&amp;max=20&quot; \
-  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot;</code></pre><h3>All our data tools in one MCP server</h3><pre><code>claude mcp add automationnation -e APIFY_TOKEN=YOUR_APIFY_TOKEN -- npx -y github:retracn/automationnation-mcp
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot;</code></pre><h3>All our data tools in one MCP server</h3><pre><code>claude mcp add automationnation -e APIFY_TOKEN=YOUR_APIFY_TOKEN -- npx -y automationnation-mcp
 # tools: get_google_trends, get_trending_searches, search_google, search_hotels, search_flights, get_youtube_transcripts, search_jobs …</code></pre>
 <h2>From an AI assistant (MCP)</h2><p>Add this MCP server URL to Claude, ChatGPT or Cursor and ask in plain English:</p><pre><code>https://mcp.apify.com?tools=automationnation/google-trends-scraper</code></pre>
 <h2>Alternatives</h2><p>Other options: Google&#x27;s own Trends API (an alpha with limited access); pytrends, which gets rate-limited (429) on servers; SerpApi&#x27;s Google Trends API (monthly plan); DataForSEO&#x27;s MCP server, which bundles Trends with keyword data; or other Google Trends Actors on Apify, compared side by side. See the <a href="https://retracn.github.io/automationnation-actors/compare/google-trends-scrapers/">side-by-side comparison</a>.</p>

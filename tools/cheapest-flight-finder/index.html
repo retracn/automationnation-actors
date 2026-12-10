@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheapest flight finder: live Google Flights fares and the cheapest day ±3 days</title><meta name="description" content="Live Google Flights fares for any route and date, with airlines, times and stops, plus the cheapest fare on each day from 3 days before to 3 days after."><link rel="canonical" href="https://retracn.github.io/automationnation-actors/tools/cheapest-flight-finder/">
+<meta property="og:title" content="Cheapest flight finder: live Google Flights fares and the cheapest day ±3 days"><meta property="og:description" content="Live Google Flights fares for any route and date, with airlines, times and stops, plus the cheapest fare on each day from 3 days before to 3 days after."><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/tools/cheapest-flight-finder/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cheapest flight finder", "url": "https://retracn.github.io/automationnation-actors/tools/cheapest-flight-finder/", "description": "Live Google Flights fares for any route and date, with airlines, times and stops, plus the cheapest fare on each day from 3 days before to 3 days after.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><main><h1>Cheapest flight finder: live Google Flights fares, ±3 days</h1>
+<p class="lead">Enter a route and a date. You get live Google Flights fares with airlines, times and stops, and, if you like, the cheapest fare on each day from 3 days before to 3 days after, so you can see which day to fly.</p>
+<div class="an-token">
+<label for="an-token"><b>Your Apify API token</b>. <a href="https://console.apify.com/sign-up" rel="nofollow">Free account</a> (includes monthly credit) → <a href="https://console.apify.com/settings/integrations" rel="nofollow">copy token</a></label>
+<input id="an-token" type="password" autocomplete="off" spellcheck="false" placeholder="apify_api_...">
+<label class="an-rem"><input id="an-remember" type="checkbox"> Remember on this device (kept only in this browser)</label>
+<p class="an-note">Your browser sends requests straight to the API on Apify, billed to your own account at a fraction of a cent each. This site never sees or stores your token.</p>
+</div>
+<style>
+.an-token,.an-form{border:1px solid #d0d7de;border-radius:8px;padding:14px;margin:14px 0}
+.an-token input[type=password],.an-form input,.an-form select,.an-form textarea{width:100%;box-sizing:border-box;font:14px system-ui,sans-serif;padding:8px;border:1px solid #d0d7de;border-radius:6px;margin:4px 0 8px}
+.an-form input[type=checkbox],.an-token input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.an-rem{font-size:13px;color:#57606a}.an-note{font-size:13px;color:#57606a;margin:6px 0 0}
+.an-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.an-btn{padding:9px 18px;border:0;border-radius:6px;background:#1f6feb;color:#fff;font-weight:600;cursor:pointer}
+.an-btn[disabled]{opacity:.6;cursor:wait}
+.an-status{margin:10px 0;color:#57606a}.an-err{color:#b91c1c}
+.an-out table{border-collapse:collapse;width:100%;font-size:14px}.an-out td,.an-out th{border-bottom:1px solid #eaeef2;padding:6px;text-align:left}
+.an-out pre{white-space:pre-wrap;max-height:480px;overflow:auto}
+</style>
+<script>
+window.AN = (function () {
+  var KEY = 'an_apify_token', tok = document.getElementById('an-token'), rem = document.getElementById('an-remember');
+  try { var saved = localStorage.getItem(KEY); if (saved) { tok.value = saved; rem.checked = true; } } catch (e) {}
+  function sync() { try { if (rem.checked && tok.value.trim()) localStorage.setItem(KEY, tok.value.trim()); else localStorage.removeItem(KEY); } catch (e) {} }
+  rem.addEventListener('change', sync); tok.addEventListener('change', sync);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // GET https://automationnation--<slug>.apify.actor<path>?<params>&token=… (no custom headers, so no CORS preflight)
+  function call(slug, path, params, statusEl) {
+    var t = tok.value.trim();
+    if (!t) return Promise.reject(new Error('Paste your Apify API token first (free account link above).'));
+    sync();
+    var q = new URLSearchParams();
+    Object.keys(params).forEach(function (k) { if (params[k] !== '' && params[k] != null) q.set(k, params[k]); });
+    q.set('token', t);
+    var slow = setTimeout(function () { if (statusEl) statusEl.textContent = 'Still working: the first request after a quiet spell can take up to 30 seconds while the API wakes up…'; }, 6000);
+    return fetch('https://automationnation--' + slug + '.apify.actor' + path + '?' + q.toString())
+      .then(function (r) { return r.text().then(function (txt) { var j; try { j = JSON.parse(txt); } catch (e) { j = { error: txt.slice(0, 300) }; } if (!r.ok) { var msg = (j.error && (j.error.message || j.error)) || ''; throw new Error(r.status === 401 || r.status === 403 ? 'Apify rejected the token. Check it is copied in full. ' + msg : msg ? String(msg).replace(/^no_transcript\b/, 'This video has no captions') : 'Error ' + r.status + '.'); } return j; }); })
+      .finally(function () { clearTimeout(slow); });
+  }
+  function run(btn, statusEl, fn) {
+    btn.disabled = true; statusEl.className = 'an-status'; statusEl.textContent = 'Working…';
+    return fn().then(function (msg) { statusEl.textContent = msg || ''; }).catch(function (e) { statusEl.className = 'an-status an-err'; statusEl.textContent = e.message === 'Failed to fetch' ? 'The request was blocked or timed out. Try again; if it keeps failing, the API may be waking up.' : e.message; }).finally(function () { btn.disabled = false; });
+  }
+  function csv(rows, name) {
+    var keys = Object.keys(rows[0] || {});
+    var body = [keys.join(',')].concat(rows.map(function (r) { return keys.map(function (k) { return '"' + String(r[k] == null ? '' : r[k]).replace(/"/g, '""') + '"'; }).join(','); })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/csv' })); a.download = name; a.click();
+  }
+  return { call: call, run: run, esc: esc, csv: csv };
+})();
+</script>
+
+<div class="an-form">
+<div class="an-row">
+<div><label for="fl-from">From (airport code)</label><input id="fl-from" value="JFK" maxlength="3"></div>
+<div><label for="fl-to">To (airport code)</label><input id="fl-to" value="LHR" maxlength="3"></div>
+<div><label for="fl-date">Date</label><input id="fl-date" type="date"></div>
+<div><label for="fl-stops">Stops</label><select id="fl-stops"><option value="">Any</option><option value="nonstop">Nonstop</option><option value="oneStop">Up to 1 stop</option></select></div>
+<div><label for="fl-cur">Currency</label><select id="fl-cur"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>INR</option></select></div>
+</div>
+<label class="an-rem"><input id="fl-flex" type="checkbox"> Also compare ±3 days (7 searches)</label><br><br>
+<button id="fl-go" class="an-btn" type="button">Find flights</button>
+<p id="fl-status" class="an-status"></p>
+</div>
+<div id="fl-out" class="an-out" hidden>
+<div id="fl-days"></div>
+<h2 id="fl-h"></h2>
+<table><thead><tr><th>Price</th><th>Airlines</th><th>Departs</th><th>Arrives</th><th>Duration</th><th>Stops</th></tr></thead><tbody id="fl-rows"></tbody></table>
+<p id="fl-link"></p>
+</div>
+<h2>Questions</h2>
+<p><b>Are these real prices?</b> Yes. They're Google Flights' live one-way fares for 1 adult in economy, with taxes and fees, at the moment you search. Book on Google Flights or the airline.</p>
+<p><b>What does it cost?</b> $0.0005 per flight returned ($0.50 per 1,000), billed to your Apify account. A ±3-day comparison is about 7 searches, well under a cent each.</p>
+<p><b>Fare alerts?</b> The <a href="https://apify.com/automationnation/google-flights-scraper">Google Flights Scraper</a> on Apify can run daily and email you only when a fare drops. Hotels too: <a href="https://apify.com/automationnation/google-hotels-scraper">Google Hotels Scraper</a>.</p>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var d0 = new Date(Date.now() + 30 * 864e5); $('fl-date').value = d0.toISOString().slice(0, 10);
+  function shift(iso, n) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function money(v, c) { return typeof v === 'number' ? v.toLocaleString(undefined, { style: 'currency', currency: c, maximumFractionDigits: 0 }) : '–'; }
+  function search(date, max) {
+    return AN.call('google-flights-scraper', '/flights', { from: $('fl-from').value.trim().toUpperCase(), to: $('fl-to').value.trim().toUpperCase(), date: date, stops: $('fl-stops').value, currency: $('fl-cur').value, max: max }, $('fl-status'));
+  }
+  function show(date, j) {
+    var c = j.currency || $('fl-cur').value, fl = j.flights || [];
+    $('fl-h').textContent = fl.length + ' flights on ' + date;
+    $('fl-rows').innerHTML = fl.map(function (f) { return '<tr><td><b>' + money(f.price, c) + '</b></td><td>' + AN.esc((f.airlines || []).join(', ')) + '</td><td>' + AN.esc(f.departure) + '</td><td>' + AN.esc(f.arrival) + '</td><td>' + AN.esc(f.duration) + '</td><td>' + (f.stops === 0 ? 'Nonstop' : AN.esc(f.stops)) + '</td></tr>'; }).join('');
+    $('fl-link').innerHTML = fl[0] && fl[0].googleFlightsUrl ? '<a href="' + AN.esc(fl[0].googleFlightsUrl) + '" target="_blank" rel="nofollow noopener">Open this search on Google Flights to book →</a>' : '';
+  }
+  $('fl-go').onclick = function () {
+    $('fl-out').hidden = true; $('fl-days').innerHTML = '';
+    var date = $('fl-date').value;
+    AN.run($('fl-go'), $('fl-status'), function () {
+      if (!$('fl-flex').checked) return search(date, 15).then(function (j) { show(date, j); $('fl-out').hidden = false; return j.count ? 'Done.' : 'No flights found for that route and date.'; });
+      var dates = [-3, -2, -1, 0, 1, 2, 3].map(function (n) { return shift(date, n); }).filter(function (d) { return d > new Date().toISOString().slice(0, 10); });
+      var results = {};
+      return Promise.all(dates.map(function (d) { return search(d, d === date ? 15 : 3).then(function (j) { results[d] = j; }).catch(function () { results[d] = null; }); })).then(function () {
+        var c = $('fl-cur').value, best = null;
+        var cells = dates.map(function (d) { var j = results[d], p = j && j.flights && j.flights.length ? Math.min.apply(null, j.flights.map(function (f) { return typeof f.price === 'number' ? f.price : Infinity; })) : null; if (p != null && isFinite(p) && (best === null || p < best.p)) best = { d: d, p: p }; return { d: d, p: p }; });
+        $('fl-days').innerHTML = '<table><tr>' + cells.map(function (x) { return '<th>' + x.d.slice(5) + '</th>'; }).join('') + '</tr><tr>' + cells.map(function (x) { var b = best && x.d === best.d; return '<td' + (b ? ' style="background:#dafbe1;font-weight:700"' : '') + '>' + (x.p != null && isFinite(x.p) ? money(x.p, c) : '–') + '</td>'; }).join('') + '</tr></table>';
+        var pick = best ? best.d : date;
+        if (results[pick]) show(pick, results[pick]);
+        $('fl-out').hidden = false;
+        return best ? 'Cheapest day: ' + best.d + ' at ' + money(best.p, c) + '.' : 'No flights found around that date.';
+      });
+    });
+  };
+})();
+</script>
+<footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Search JSON API migration checker: convert and test your request (shutdown 1 January 2027)</title><meta name="description" content="Paste a Google Custom Search JSON API request and get the same request for a drop-in that returns the same JSON, with curl and Python, and test it live. Google&#x27;s API shuts down on 1 January 2027."><link rel="canonical" href="https://retracn.github.io/automationnation-actors/tools/custom-search-migration-checker/">
+<meta property="og:title" content="Custom Search JSON API migration checker: convert and test your request (shutdown 1 January 2027)"><meta property="og:description" content="Paste a Google Custom Search JSON API request and get the same request for a drop-in that returns the same JSON, with curl and Python, and test it live. Google&#x27;s API shuts down on 1 January 2027."><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/tools/custom-search-migration-checker/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Custom Search JSON API migration checker", "url": "https://retracn.github.io/automationnation-actors/tools/custom-search-migration-checker/", "description": "Paste a Google Custom Search JSON API request and get the same request for a drop-in that returns the same JSON, with curl and Python, and test it live. Google's API shuts down on 1 January 2027.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><main><h1>Custom Search JSON API migration checker</h1>
+<p class="lead">Google's Custom Search JSON API stops working on <b>1 January 2027</b>. Paste a request your code sends today. You get the same request for a drop-in that returns the same JSON, ready to copy, and you can test it live.</p>
+
+<div class="cs-box">
+<label for="cs-in"><b>1. Your current request URL</b> (your key and cx are removed below and never sent anywhere)</label>
+<textarea id="cs-in" rows="3" spellcheck="false">https://www.googleapis.com/customsearch/v1?key=AIzaSyYOURKEY&cx=0123456789abcdef&q=best+crm+for+startups&num=5&gl=us</textarea>
+<button id="cs-go" type="button">Convert</button>
+<p id="cs-err" class="cs-err" hidden></p>
+</div>
+
+<div id="cs-out" hidden>
+<h2>2. Your new request</h2>
+<p>Same path and parameters. <code>key</code> and <code>cx</code> are dropped; authentication is your Apify token.</p>
+<pre id="cs-url"></pre>
+<h3>curl</h3>
+<pre id="cs-curl"></pre>
+<h3>Python (no other changes to your code)</h3>
+<pre id="cs-py">pip install git+https://github.com/retracn/google-custom-search-dropin
+export CUSTOM_SEARCH_DROPIN_TOKEN=YOUR_APIFY_TOKEN
+# Every Custom Search request from Python in this environment now goes to the drop-in:
+# requests, httpx, aiohttp and google-api-python-client. Or call it in code:
+import customsearch_dropin; customsearch_dropin.install()</pre>
+<h3>Node.js (googleapis, fetch, axios: no other changes)</h3>
+<pre>npm install github:retracn/google-custom-search-dropin-js
+export CUSTOM_SEARCH_DROPIN_TOKEN=YOUR_APIFY_TOKEN
+export NODE_OPTIONS="--require google-custom-search-dropin/register"
+# or in code: require('google-custom-search-dropin').install();</pre>
+<h3>Parameters</h3>
+<ul id="cs-params"></ul>
+
+<h2>3. Test it live (optional)</h2>
+<p>Paste your <a href="https://console.apify.com/settings/integrations">Apify API token</a> (a <a href="https://console.apify.com/sign-up">free account</a> includes about 1,000 searches a month). Your browser sends the request straight to the drop-in; this page doesn't store or send your token anywhere else. One search costs $0.005.</p>
+<input id="cs-token" type="password" autocomplete="off" placeholder="apify_api_..." spellcheck="false">
+<button id="cs-test" type="button">Run this search</button>
+<p id="cs-status"></p>
+<ol id="cs-results"></ol>
+</div>
+
+<h2>What carries over</h2>
+<ul>
+<li>Same endpoint shape: <code>/customsearch/v1</code> and <code>/customsearch/v1/siterestrict</code>.</li>
+<li>Same parameters: <code>q</code>, <code>num</code> (1–10), <code>start</code>, <code>gl</code>, <code>hl</code>, <code>lr</code>, <code>cr</code>, <code>safe</code>, <code>dateRestrict</code>, <code>siteSearch</code>, <code>siteSearchFilter</code>, <code>exactTerms</code>, <code>excludeTerms</code>, <code>fileType</code>, <code>searchType=image</code> and the image filters.</li>
+<li>Same JSON: <code>items[].title</code>, <code>link</code>, <code>displayLink</code>, <code>snippet</code>, <code>searchInformation</code>, <code>queries.nextPage</code>.</li>
+<li>Results come from live Google search. Your old search engine's site list (cx) isn't read, so add <code>siteSearch</code> or <code>site:</code> to the query if you searched specific sites.</li>
+</ul>
+<p>Using a framework? Step-by-step guides: <a href="../../guides/langchain-google-search-custom-search-api-shutdown/">LangChain</a> · <a href="../../guides/llamaindex-google-search-tool-custom-search-api-shutdown/">LlamaIndex</a> · <a href="../../guides/semantic-kernel-google-search-custom-search-api-shutdown/">Semantic Kernel</a> · <a href="../../guides/gpt-researcher-google-retriever-custom-search-api-shutdown/">GPT Researcher</a> · <a href="../../guides/khoj-google-search-custom-search-api-shutdown/">Khoj</a> · <a href="../../guides/storm-google-search-retriever-custom-search-api-shutdown/">STORM</a> · <a href="../../guides/camel-search-google-custom-search-api-shutdown/">CAMEL</a> · <a href="../../guides/n8n-google-custom-search-api-replacement/">n8n</a> · <a href="../../guides/open-webui-google-search-without-pse/">Open WebUI</a> · <a href="../../guides/google-custom-search-api-shutdown-python-one-line-fix/">any Python app</a>.</p>
+
+<style>
+.cs-box{border:1px solid #d0d7de;border-radius:8px;padding:14px;margin:14px 0}
+#cs-in,#cs-token{width:100%;box-sizing:border-box;font:13px ui-monospace,Menlo,monospace;padding:8px;border:1px solid #d0d7de;border-radius:6px;margin:6px 0}
+#cs-go,#cs-test{padding:8px 16px;border:0;border-radius:6px;background:#1f6feb;color:#fff;font-weight:600;cursor:pointer}
+.cs-err{color:#b91c1c}
+#cs-out pre{white-space:pre-wrap;word-break:break-all}
+#cs-results li{margin:6px 0}
+</style>
+<script>
+(function () {
+  var BASE = 'https://automationnation--google-custom-search-api.apify.actor/customsearch/';
+  var $ = function (id) { return document.getElementById(id); };
+  var current = null;
+  function convert() {
+    $('cs-err').hidden = true;
+    var raw = $('cs-in').value.trim();
+    var u;
+    try { u = new URL(raw); } catch (e) { return fail('That is not a full URL. It should start with https://www.googleapis.com/customsearch/v1?'); }
+    var m = /^\/customsearch\/(v1(\/siterestrict)?)\/?$/.exec(u.pathname);
+    if (!/^(www|customsearch)\.googleapis\.com$/.test(u.hostname) || !m) return fail('This checker converts Custom Search JSON API URLs: https://www.googleapis.com/customsearch/v1?…');
+    var p = new URLSearchParams(u.search);
+    var dropped = [];
+    ['key', 'cx', 'alt', 'prettyPrint', 'fields', 'quotaUser'].forEach(function (k) { if (p.has(k)) { dropped.push(k); p.delete(k); } });
+    if (!p.get('q')) return fail('Add a q= parameter (your search query).');
+    current = BASE + m[1] + '?' + p.toString();
+    $('cs-url').textContent = current;
+    $('cs-curl').textContent = "curl -H 'Authorization: Bearer YOUR_APIFY_TOKEN' '" + current + "'";
+    var li = [];
+    p.forEach(function (v, k) { li.push('<li><code>' + esc(k) + '=' + esc(v) + '</code> kept</li>'); });
+    dropped.forEach(function (k) { li.push('<li><code>' + esc(k) + '</code> dropped' + (k === 'cx' ? ': results come from all of Google; use siteSearch to limit to sites' : '') + '</li>'); });
+    $('cs-params').innerHTML = li.join('');
+    $('cs-out').hidden = false;
+    $('cs-results').innerHTML = ''; $('cs-status').textContent = '';
+  }
+  function fail(msg) { $('cs-err').textContent = msg; $('cs-err').hidden = false; $('cs-out').hidden = true; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function test() {
+    var t = $('cs-token').value.trim();
+    if (!current) return;
+    if (!t) { $('cs-status').textContent = 'Paste your Apify API token first.'; return; }
+    $('cs-status').textContent = 'Searching… (a few seconds)';
+    $('cs-results').innerHTML = '';
+    fetch(current + '&token=' + encodeURIComponent(t)).then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); }).then(function (x) {
+      var j = x[1];
+      if (x[0] !== 200) { $('cs-status').textContent = 'Error ' + x[0] + ': ' + ((j.error && (j.error.message || j.error)) || JSON.stringify(j)).toString().slice(0, 200); return; }
+      var items = j.items || [];
+      $('cs-status').textContent = 'It works: ' + items.length + ' results, in the same JSON your code already reads.';
+      $('cs-results').innerHTML = items.map(function (i) { return '<li><a href="' + esc(i.link) + '" rel="nofollow noopener" target="_blank">' + esc(i.title) + '</a><br><small>' + esc(i.snippet || '') + '</small></li>'; }).join('');
+    }).catch(function () { $('cs-status').textContent = 'Your browser blocked the request. Run the curl command above instead; it does the same thing.'; });
+  }
+  $('cs-go').addEventListener('click', convert);
+  $('cs-test').addEventListener('click', test);
+  convert();
+})();
+</script>
+<footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>
