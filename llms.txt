@@ -136,6 +136,7 @@
 - [PDF and Word to Markdown for RAG and LLMs: headings, tables and chunks via API](https://retracn.github.io/automationnation-actors/guides/pdf-to-markdown-for-rag/): Convert PDFs, Word documents and HTML into clean Markdown with headings and tables kept and page headers and footers removed, optionally split into RAG-ready chunks. URLs, Drive or Dropbox links, or uploads.
 - [Website screenshot API without cookie banners: full page, mobile and PDF](https://retracn.github.io/automationnation-actors/guides/website-screenshot-api-no-cookie-banners/): Take full-page, mobile or element screenshots as PNG, JPEG or PDF with cookie banners and consent popups hidden (including ones that appear late) and lazy images loaded. Bulk runs or an instant API that returns the image.
 - [AnswerThePublic alternative with an API: keyword ideas from Google, YouTube and Amazon autocomplete](https://retracn.github.io/automationnation-actors/guides/answerthepublic-alternative-keyword-api/): Get hundreds of long-tail keywords and questions per seed from Google, YouTube and Amazon autocomplete, expanded with a–z letters, question words and prepositions. Pay per keyword, no subscription.
+- [youtube-search-python: TypeError unexpected keyword argument 'proxies' (fix)](https://retracn.github.io/automationnation-actors/guides/youtube-search-python-proxies-error/): youtube-search-python fails with httpx 0.28 ("got an unexpected keyword argument 'proxies'") and the project is archived. Here's the cause, the quick pin, and a drop-in that keeps VideosSearch working.
 
 ## Studies
 

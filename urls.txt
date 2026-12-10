@@ -103,5 +103,6 @@ https://retracn.github.io/automationnation-actors/guides/greenhouse-lever-ashby-
 https://retracn.github.io/automationnation-actors/guides/pdf-to-markdown-for-rag/
 https://retracn.github.io/automationnation-actors/guides/website-screenshot-api-no-cookie-banners/
 https://retracn.github.io/automationnation-actors/guides/answerthepublic-alternative-keyword-api/
+https://retracn.github.io/automationnation-actors/guides/youtube-search-python-proxies-error/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/llms.txt
