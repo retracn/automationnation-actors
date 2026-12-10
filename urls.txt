@@ -16,7 +16,6 @@ https://retracn.github.io/automationnation-actors/google-play-reviews-scraper/
 https://retracn.github.io/automationnation-actors/aeo-auditor/
 https://retracn.github.io/automationnation-actors/google-maps-leads/
 https://retracn.github.io/automationnation-actors/uk-business-leads/
-https://retracn.github.io/automationnation-actors/app-store-review-miner/
 https://retracn.github.io/automationnation-actors/companies-house-leads/
 https://retracn.github.io/automationnation-actors/contact-waterfall-enrichment/
 https://retracn.github.io/automationnation-actors/firecrawl-compatible-api/
@@ -48,7 +47,6 @@ https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-jo
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-trends/
 https://retracn.github.io/automationnation-actors/guides/check-google-ai-overview-citations/
 https://retracn.github.io/automationnation-actors/guides/uk-business-leads-emails-directors/
-https://retracn.github.io/automationnation-actors/guides/analyse-app-reviews-with-ai/
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-app-store-reviews/
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-play-reviews/
 https://retracn.github.io/automationnation-actors/guides/track-brand-in-ai-search/
