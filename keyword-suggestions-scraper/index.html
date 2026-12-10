@@ -16,7 +16,7 @@ details{background:var(--card);border:1px solid var(--border);border-radius:8px;
 <h1>Keyword Suggestions: Google, YouTube &amp; Amazon autocomplete</h1>
 <p class="lead">Keyword Suggestions is an Apify Actor that collects keyword ideas from Google, YouTube and Amazon autocomplete, expanding each seed with a–z letters, question words and prepositions like AnswerThePublic or keywordtool.io. Each row has the keyword, source, position and Google&#x27;s relevance score. It costs $0.50 per 1,000 keywords.</p>
 <p><a class="btn" href="https://apify.com/automationnation/keyword-suggestions-scraper">Run it on Apify</a> <span class="muted">$0.50 per 1,000 keywords ($0.40 on Gold and above)</span></p>
-<h2>Quick facts</h2><ul><li>Three sources: Google Search, YouTube and Amazon (16 Amazon stores).</li><li>Expansions: a–z, 0–9, question words (how, what, why…) and prepositions (for, with, vs, near…); deep search expands the top ideas again.</li><li>Questions are flagged, and Google&#x27;s relevance score ranks the ideas.</li><li>Any country and language.</li><li>Instant API: GET /suggest?q=… answers in under a second.</li><li>No search volumes: pair it with the Google Trends Scraper to compare interest.</li></ul>
+<h2>Quick facts</h2><ul><li>Three sources: Google Search, YouTube and Amazon (15 Amazon stores).</li><li>Expansions: a–z, 0–9, question words (how, what, why…) and prepositions (for, with, vs, near…); deep search expands the top ideas again.</li><li>Questions are flagged, and Google&#x27;s relevance score ranks the ideas.</li><li>Any country and language.</li><li>Instant API: GET /suggest?q=… answers in under a second.</li><li>No search volumes: pair it with the Google Trends Scraper to compare interest.</li></ul>
 <h2>Example input</h2><pre><code>{
   &quot;keywords&quot;: [
     &quot;best crm&quot;
@@ -77,5 +77,5 @@ for (const item of items) console.log(item.keyword, item.source, item.relevance)
   }
 }</code></pre>
 <h2>FAQ</h2><details open><summary>Does it show search volume?</summary><p>No, autocomplete shows what people type, not how often. Use relevance and position to rank, and Google Trends to compare interest.</p></details><details open><summary>How many keywords per seed?</summary><p>Usually 300–600 from Google with a–z and question expansions; YouTube and Amazon add more.</p></details>
-
+<p>Step-by-step guide: <a href="https://retracn.github.io/automationnation-actors/guides/answerthepublic-alternative-keyword-api/">AnswerThePublic alternative with an API: keyword ideas from Google, YouTube and Amazon autocomplete</a></p>
 <p><a class="btn" href="https://apify.com/automationnation/keyword-suggestions-scraper">Open Keyword Suggestions Scraper on Apify Store</a></p><footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>
