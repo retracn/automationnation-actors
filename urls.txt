@@ -39,6 +39,11 @@ https://retracn.github.io/automationnation-actors/compare/google-news-scrapers/
 https://retracn.github.io/automationnation-actors/compare/google-search-apis/
 https://retracn.github.io/automationnation-actors/compare/website-to-markdown-scrapers/
 https://retracn.github.io/automationnation-actors/compare/ai-overview-trackers/
+https://retracn.github.io/automationnation-actors/compare/keyword-suggestion-scrapers/
+https://retracn.github.io/automationnation-actors/compare/career-site-job-scrapers/
+https://retracn.github.io/automationnation-actors/compare/youtube-search-scrapers/
+https://retracn.github.io/automationnation-actors/compare/pdf-to-markdown-converters/
+https://retracn.github.io/automationnation-actors/compare/website-screenshot-apis/
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-jobs/
 https://retracn.github.io/automationnation-actors/guides/how-to-scrape-google-trends/
 https://retracn.github.io/automationnation-actors/guides/check-google-ai-overview-citations/
