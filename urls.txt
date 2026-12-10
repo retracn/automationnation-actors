@@ -104,5 +104,9 @@ https://retracn.github.io/automationnation-actors/guides/pdf-to-markdown-for-rag
 https://retracn.github.io/automationnation-actors/guides/website-screenshot-api-no-cookie-banners/
 https://retracn.github.io/automationnation-actors/guides/answerthepublic-alternative-keyword-api/
 https://retracn.github.io/automationnation-actors/guides/youtube-search-python-proxies-error/
+https://retracn.github.io/automationnation-actors/guides/youtube-transcript-api-no-element-found/
+https://retracn.github.io/automationnation-actors/guides/youtube-transcript-api-429-too-many-requests/
+https://retracn.github.io/automationnation-actors/guides/youtube-transcript-api-blocked-with-residential-proxies/
+https://retracn.github.io/automationnation-actors/guides/fast-flights-blocked-before-you-continue/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/llms.txt
