@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF &amp; Word to Markdown: document text extractor for AI and RAG | AutomationNation</title><meta name="description" content="PDF &amp; Word to Markdown is an Apify Actor that converts PDF, Word (.docx), HTML and text files to clean Markdown and text for LLMs and RAG, keeping…"><link rel="canonical" href="https://retracn.github.io/automationnation-actors/document-to-markdown/">
+<meta property="og:title" content="PDF &amp; Word to Markdown: document text extractor for AI and RAG | AutomationNation"><meta property="og:description" content="PDF &amp; Word to Markdown is an Apify Actor that converts PDF, Word (.docx), HTML and text files to clean Markdown and text for LLMs and RAG, keeping…"><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/document-to-markdown/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PDF & Word to Markdown", "description": "PDF & Word to Markdown is an Apify Actor that converts PDF, Word (.docx), HTML and text files to clean Markdown and text for LLMs and RAG, keeping headings, paragraphs, lists and tables and removing running headers, footers and page numbers. It outputs whole documents, pages or overlapping chunks and costs $2 per 1,000 documents.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Apify platform)", "url": "https://apify.com/automationnation/document-to-markdown", "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD", "description": "$2 per 1,000 documents ($1.50 on Gold and above)"}, "publisher": {"@type": "Organization", "name": "AutomationNation", "url": "https://apify.com/automationnation"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it do OCR?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scanned PDFs are flagged with isScanned so you can send just those to an OCR tool."}}, {"@type": "Question", "name": "Which formats?", "acceptedAnswer": {"@type": "Answer", "text": "PDF, Word .docx, HTML and plain text, Markdown, CSV and JSON."}}]}</script></head>
+<body><main><nav><a href="https://retracn.github.io/automationnation-actors/">AutomationNation Actors</a> › PDF &amp; Word to Markdown</nav>
+<h1>PDF &amp; Word to Markdown: document text extractor for AI and RAG</h1>
+<p class="lead">PDF &amp; Word to Markdown is an Apify Actor that converts PDF, Word (.docx), HTML and text files to clean Markdown and text for LLMs and RAG, keeping headings, paragraphs, lists and tables and removing running headers, footers and page numbers. It outputs whole documents, pages or overlapping chunks and costs $2 per 1,000 documents.</p>
+<p><a class="btn" href="https://apify.com/automationnation/document-to-markdown">Run it on Apify</a> <span class="muted">$2 per 1,000 documents ($1.50 on Gold and above)</span></p>
+<h2>Quick facts</h2><ul><li>PDF headings come from font sizes; wrapped lines are re-joined and hyphenated words mended.</li><li>Text repeated on many pages (headers, footers, &quot;Page 3 of 10&quot;) is removed.</li><li>Word tables become Markdown tables.</li><li>Output per document, per page, or as RAG chunks with overlap.</li><li>Google Drive, Google Docs, Dropbox and GitHub links are turned into direct downloads.</li><li>Scanned PDFs are flagged (no OCR).</li><li>Instant API: GET /convert?url=… or POST a file.</li></ul>
+<h2>Example input</h2><pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://arxiv.org/pdf/1706.03762&quot;
+  ]
+}</code></pre>
+<h2>Run it from code</h2><h3>REST API (cURL)</h3><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/automationnation~document-to-markdown/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;urls&quot;: [&quot;https://arxiv.org/pdf/1706.03762&quot;]}&#x27;</code></pre>
+<h3>Python</h3><pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+run = client.actor(&quot;automationnation/document-to-markdown&quot;).call(run_input={
+  &quot;urls&quot;: [
+    &quot;https://arxiv.org/pdf/1706.03762&quot;
+  ]
+})
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item.get(&quot;title&quot;), item.get(&quot;pageCount&quot;), item.get(&quot;wordCount&quot;))</code></pre><h3>JavaScript / Node.js</h3><pre><code>// npm install apify-client
+import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+const run = await client.actor(&#x27;automationnation/document-to-markdown&#x27;).call({
+  &quot;urls&quot;: [
+    &quot;https://arxiv.org/pdf/1706.03762&quot;
+  ]
+});
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+for (const item of items) console.log(item.title, item.pageCount, item.wordCount);</code></pre>
+<h2>Use it with AI agents (MCP)</h2>
+<p>Connect AI assistants such as Claude, ChatGPT or Cursor through Apify's MCP server. Hosted URL:</p><pre><code>https://mcp.apify.com?tools=automationnation/document-to-markdown</code></pre>
+<p>Or run it locally in Claude Desktop / Cursor:</p><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;document-to-markdown&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--tools&quot;,
+        &quot;automationnation/document-to-markdown&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+<h2>FAQ</h2><details open><summary>Does it do OCR?</summary><p>No. Scanned PDFs are flagged with isScanned so you can send just those to an OCR tool.</p></details><details open><summary>Which formats?</summary><p>PDF, Word .docx, HTML and plain text, Markdown, CSV and JSON.</p></details>
+
+<p><a class="btn" href="https://apify.com/automationnation/document-to-markdown">Open PDF &amp; Word to Markdown on Apify Store</a></p><footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>

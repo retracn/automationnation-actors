@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Site Jobs API: Greenhouse, Lever, Ashby, Workday &amp; more | AutomationNation</title><meta name="description" content="Career Site Jobs API is an Apify Actor that returns every open job from company career sites on Greenhouse, Lever, Ashby, Workday, Workable,…"><link rel="canonical" href="https://retracn.github.io/automationnation-actors/career-site-jobs-api/">
+<meta property="og:title" content="Career Site Jobs API: Greenhouse, Lever, Ashby, Workday &amp; more | AutomationNation"><meta property="og:description" content="Career Site Jobs API is an Apify Actor that returns every open job from company career sites on Greenhouse, Lever, Ashby, Workday, Workable,…"><meta property="og:type" content="website"><meta property="og:url" content="https://retracn.github.io/automationnation-actors/career-site-jobs-api/">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8fa;--border:#d1d9e0;--accent:#0b57d0;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--card:#161b22;--border:#30363d;--accent:#4493f8;--accent-fg:#0d1117}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}h1{font-size:2rem;line-height:1.25;margin:.2em 0 .4em}h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+.lead{font-size:1.1rem}.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.muted{color:var(--muted)}pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}.card h3{margin:.1em 0 .4em;font-size:1.05rem}
+details{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}nav{font-size:.9rem;margin-bottom:12px}footer{margin-top:48px;font-size:.85rem;color:var(--muted)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Career Site Jobs API", "description": "Career Site Jobs API is an Apify Actor that returns every open job from company career sites on Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, Recruitee and Personio, from a company name or careers URL. Each job has title, department, location, remote flag, salary, posted date, description and apply link. It costs $2 per 1,000 jobs.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Apify platform)", "url": "https://apify.com/automationnation/career-site-jobs-api", "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD", "description": "$2 per 1,000 jobs ($1.50 on Gold and above)"}, "publisher": {"@type": "Organization", "name": "AutomationNation", "url": "https://apify.com/automationnation"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which companies does it work for?", "acceptedAnswer": {"@type": "Answer", "text": "Any company whose careers page runs on Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, Recruitee or Personio. For Workday, paste the myworkdayjobs.com careers URL."}}, {"@type": "Question", "name": "Is this scraping LinkedIn or Indeed?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads the companies' own public job-board APIs, the same feeds their careers pages load."}}]}</script></head>
+<body><main><nav><a href="https://retracn.github.io/automationnation-actors/">AutomationNation Actors</a> › Career Site Jobs API</nav>
+<h1>Career Site Jobs API: Greenhouse, Lever, Ashby, Workday &amp; more</h1>
+<p class="lead">Career Site Jobs API is an Apify Actor that returns every open job from company career sites on Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, Recruitee and Personio, from a company name or careers URL. Each job has title, department, location, remote flag, salary, posted date, description and apply link. It costs $2 per 1,000 jobs.</p>
+<p><a class="btn" href="https://apify.com/automationnation/career-site-jobs-api">Run it on Apify</a> <span class="muted">$2 per 1,000 jobs ($1.50 on Gold and above)</span></p>
+<h2>Quick facts</h2><ul><li>Give a company name (openai, stripe) or a careers-page URL; names are checked on all supported job-board platforms at once and the board with the most open jobs is used.</li><li>Eight platforms: Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, Recruitee and Personio.</li><li>Filters: keywords, excluded words, locations, countries, remote only, departments and posted within N days.</li><li>Salary from the platform&#x27;s structured pay data or read from the description (min, max, currency, period).</li><li>Only-new mode returns jobs not seen in earlier runs, for job alerts on a schedule.</li><li>Instant API: GET /jobs?company=stripe&amp;q=engineer answers in about a second.</li><li>Price: $2 per 1,000 jobs; companies with no board found are free.</li></ul>
+<h2>Example input</h2><pre><code>{
+  &quot;companies&quot;: [
+    &quot;openai&quot;,
+    &quot;stripe&quot;
+  ],
+  &quot;keywords&quot;: [
+    &quot;engineer&quot;
+  ],
+  &quot;maxJobsPerCompany&quot;: 50
+}</code></pre>
+<h2>Run it from code</h2><h3>REST API (cURL)</h3><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/automationnation~career-site-jobs-api/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;companies&quot;: [&quot;openai&quot;, &quot;stripe&quot;], &quot;keywords&quot;: [&quot;engineer&quot;], &quot;maxJobsPerCompany&quot;: 50}&#x27;</code></pre>
+<h3>Python</h3><pre><code># pip install apify-client
+from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+run = client.actor(&quot;automationnation/career-site-jobs-api&quot;).call(run_input={
+  &quot;companies&quot;: [
+    &quot;openai&quot;,
+    &quot;stripe&quot;
+  ],
+  &quot;keywords&quot;: [
+    &quot;engineer&quot;
+  ],
+  &quot;maxJobsPerCompany&quot;: 50
+})
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item.get(&quot;title&quot;), item.get(&quot;company&quot;), item.get(&quot;location&quot;), item.get(&quot;salaryText&quot;))</code></pre><h3>JavaScript / Node.js</h3><pre><code>// npm install apify-client
+import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+const run = await client.actor(&#x27;automationnation/career-site-jobs-api&#x27;).call({
+  &quot;companies&quot;: [
+    &quot;openai&quot;,
+    &quot;stripe&quot;
+  ],
+  &quot;keywords&quot;: [
+    &quot;engineer&quot;
+  ],
+  &quot;maxJobsPerCompany&quot;: 50
+});
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+for (const item of items) console.log(item.title, item.company, item.location, item.salaryText);</code></pre>
+<h2>Use it with AI agents (MCP)</h2>
+<p>Connect AI assistants such as Claude, ChatGPT or Cursor through Apify's MCP server. Hosted URL:</p><pre><code>https://mcp.apify.com?tools=automationnation/career-site-jobs-api</code></pre>
+<p>Or run it locally in Claude Desktop / Cursor:</p><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;career-site-jobs-api&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--tools&quot;,
+        &quot;automationnation/career-site-jobs-api&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+<h2>FAQ</h2><details open><summary>Which companies does it work for?</summary><p>Any company whose careers page runs on Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, Recruitee or Personio. For Workday, paste the myworkdayjobs.com careers URL.</p></details><details open><summary>Is this scraping LinkedIn or Indeed?</summary><p>No. It reads the companies&#x27; own public job-board APIs, the same feeds their careers pages load.</p></details>
+
+<p><a class="btn" href="https://apify.com/automationnation/career-site-jobs-api">Open Career Site Jobs API on Apify Store</a></p><footer>Built by AutomationNation · Actors run on the <a href="https://apify.com">Apify</a> platform · <a href="https://retracn.github.io/automationnation-actors/">All Actors</a> · <a href="https://retracn.github.io/automationnation-actors/llms.txt">llms.txt</a></footer></main></body></html>

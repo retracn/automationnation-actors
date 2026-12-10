@@ -20,6 +20,11 @@ https://retracn.github.io/automationnation-actors/app-store-review-miner/
 https://retracn.github.io/automationnation-actors/companies-house-leads/
 https://retracn.github.io/automationnation-actors/contact-waterfall-enrichment/
 https://retracn.github.io/automationnation-actors/firecrawl-compatible-api/
+https://retracn.github.io/automationnation-actors/career-site-jobs-api/
+https://retracn.github.io/automationnation-actors/youtube-search-scraper/
+https://retracn.github.io/automationnation-actors/keyword-suggestions-scraper/
+https://retracn.github.io/automationnation-actors/document-to-markdown/
+https://retracn.github.io/automationnation-actors/website-screenshot-api/
 https://retracn.github.io/automationnation-actors/compare/ai-visibility-trackers/
 https://retracn.github.io/automationnation-actors/compare/google-jobs-scrapers/
 https://retracn.github.io/automationnation-actors/compare/google-trends-scrapers/
@@ -89,5 +94,6 @@ https://retracn.github.io/automationnation-actors/guides/google-trends-mcp-serve
 https://retracn.github.io/automationnation-actors/guides/hotel-flight-prices-mcp-ai-travel-agent/
 https://retracn.github.io/automationnation-actors/guides/youtube-transcript-mcp-server/
 https://retracn.github.io/automationnation-actors/guides/google-jobs-mcp-ai-job-search-agent/
+https://retracn.github.io/automationnation-actors/guides/ai-overview-tracking-for-agencies/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/llms.txt
