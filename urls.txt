@@ -24,6 +24,8 @@ https://retracn.github.io/automationnation-actors/youtube-search-scraper/
 https://retracn.github.io/automationnation-actors/keyword-suggestions-scraper/
 https://retracn.github.io/automationnation-actors/document-to-markdown/
 https://retracn.github.io/automationnation-actors/website-screenshot-api/
+https://retracn.github.io/automationnation-actors/youtube-comments-scraper/
+https://retracn.github.io/automationnation-actors/website-tech-detector/
 https://retracn.github.io/automationnation-actors/compare/ai-visibility-trackers/
 https://retracn.github.io/automationnation-actors/compare/google-jobs-scrapers/
 https://retracn.github.io/automationnation-actors/compare/google-trends-scrapers/
@@ -116,6 +118,7 @@ https://retracn.github.io/automationnation-actors/guides/storm-google-search-ret
 https://retracn.github.io/automationnation-actors/guides/camel-search-google-custom-search-api-shutdown/
 https://retracn.github.io/automationnation-actors/guides/google-sheets-google-trends-flights-youtube-transcript-functions/
 https://retracn.github.io/automationnation-actors/guides/chatgpt-google-flights-hotels-trends-youtube-transcripts-connector/
+https://retracn.github.io/automationnation-actors/guides/claude-google-trends-flights-hotels-youtube-transcripts-connector/
 https://retracn.github.io/automationnation-actors/studies/which-brands-ai-recommends-october-2026/
 https://retracn.github.io/automationnation-actors/tools/custom-search-migration-checker/
 https://retracn.github.io/automationnation-actors/tools/youtube-transcript-generator/
